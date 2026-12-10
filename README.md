@@ -1,3 +1,7 @@
+Real GDP per person and population by country from Maddison Project 2023 and Penn World Table 11.0. Separate series use different PPP price bases and must not be joined. Frozen snapshot.
+
+## Coverage and sources
+
 Real GDP per person and population by country and year, for comparing how rich countries are, relative to each other and over long periods. The main series is the Maddison Project Database 2023, which covers 169 countries in 2011 international dollars: 14 countries have an estimate for year 1, 55 for 1820, 146 for 1950 and all 169 for 2022. It also gives Maddison's averages for eight world regions and the world. A second file has Penn World Table (PWT) 11.0 real GDP per person in 2021 US dollars for 185 countries, 1950 to 2023, as an independent modern series.
 
 GDP per person here is adjusted for differences in prices between countries (purchasing power parity, PPP) and for inflation, so a dollar buys roughly the same everywhere and in every year. It measures output, not income distribution or wellbeing, and estimates for early years and poor countries are rough.

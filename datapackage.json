@@ -1,7 +1,7 @@
 {
   "name": "gdp-per-capita-long-run",
-  "title": "GDP per Capita over the Long Run (Maddison Project 2023 and Penn World Table 11.0)",
-  "description": "Real GDP per person and population by country and year, for comparing living standards across countries and over long periods. The main series is the Maddison Project Database 2023 (Bolt and van Zanden): 169 countries, in 2011 international dollars, with estimates for year 1 for 14 countries, 1820 for 55, 1950 for 146 and 2022 for all 169, plus Maddison's regional and world aggregates. A second file gives Penn World Table 11.0 (Feenstra, Inklaar and Timmer) real GDP per person at chained PPPs in 2021 US dollars, 185 countries, 1950-2023. The two sources differ by design and should not be mixed in one series. Frozen snapshot of the 2023 and 11.0 releases.",
+  "title": "Long-Run GDP per Capita: Maddison and Penn World Table",
+  "description": "Real GDP per person and population by country from Maddison Project 2023 and Penn World Table 11.0. Separate series use different PPP price bases and must not be joined. Frozen snapshot.",
   "status": "structured",
   "version": "1.0.0",
   "keywords": [
