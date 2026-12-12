@@ -1,4 +1,4 @@
-Real GDP per person and population by country from Maddison Project 2023 and Penn World Table 11.0. Separate series use different PPP price bases and must not be joined. Frozen snapshot.
+In 1950 Ghana was richer per person than South Korea; by 2022 South Korea was almost ten times richer. Real GDP per person and population for 169 countries, some back to year 1 and most from 1950, from the Maddison Project, with Penn World Table figures for 185 countries since 1950.
 
 ## Coverage and sources
 

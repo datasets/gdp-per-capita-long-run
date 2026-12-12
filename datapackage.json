@@ -1,7 +1,7 @@
 {
   "name": "gdp-per-capita-long-run",
-  "title": "Long-Run GDP per Capita: Maddison and Penn World Table",
-  "description": "Real GDP per person and population by country from Maddison Project 2023 and Penn World Table 11.0. Separate series use different PPP price bases and must not be joined. Frozen snapshot.",
+  "title": "GDP per Person by Country over the Long Run",
+  "description": "In 1950 Ghana was richer per person than South Korea; by 2022 South Korea was almost ten times richer. Real GDP per person and population for 169 countries, some back to year 1 and most from 1950, from the Maddison Project, with Penn World Table figures for 185 countries since 1950.",
   "status": "structured",
   "version": "1.0.0",
   "keywords": [
@@ -194,6 +194,191 @@
           "country_code",
           "year"
         ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "korea-ghana",
+      "title": "South Korea was poorer than Ghana in 1950. By 2022 it was almost ten times richer",
+      "description": "Real GDP per person, 2011 international dollars (adjusted for prices and inflation).",
+      "resources": [
+        "maddison-gdp-per-capita"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "(datum.country_code == 'KOR' || datum.country_code == 'GHA') && datum.year >= 1950 && datum.gdp_per_capita > 0"
+          },
+          {
+            "calculate": "datum.country_code == 'KOR' ? 'South Korea' : 'Ghana'",
+            "as": "name"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line"
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "title": null,
+                "axis": {
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    1950,
+                    2022
+                  ]
+                }
+              },
+              "y": {
+                "field": "gdp_per_capita",
+                "type": "quantitative",
+                "title": "GDP per person (2011 international $)",
+                "axis": {
+                  "format": ",d"
+                }
+              },
+              "color": {
+                "field": "name",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "South Korea",
+                    "Ghana"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": null
+              },
+              "tooltip": [
+                {
+                  "field": "name",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "year",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "gdp_per_capita",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "GDP per person ($)"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.year == 2022"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -4,
+              "dy": -10,
+              "fontSize": 12
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "gdp_per_capita",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "name"
+              },
+              "color": {
+                "field": "name",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "South Korea",
+                    "Ghana"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "world-since-1820",
+      "title": "The average person in the world is about 15 times richer than in 1820",
+      "description": "World GDP per person, 2011 international dollars: the Maddison Project's world average.",
+      "resources": [
+        "maddison-regions"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "filter": "datum.region == 'World' && datum.gdp_per_capita > 0"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d"
+            }
+          },
+          "y": {
+            "field": "gdp_per_capita",
+            "type": "quantitative",
+            "title": "GDP per person (2011 international $)",
+            "axis": {
+              "format": ",d"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "year",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "gdp_per_capita",
+              "type": "quantitative",
+              "format": ",.0f",
+              "title": "GDP per person ($)"
+            }
+          ]
+        }
       }
     }
   ]
