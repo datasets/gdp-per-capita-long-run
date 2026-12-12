@@ -224,20 +224,6 @@
               "type": "line"
             },
             "encoding": {
-              "x": {
-                "field": "year",
-                "type": "quantitative",
-                "title": null,
-                "axis": {
-                  "format": "d"
-                },
-                "scale": {
-                  "domain": [
-                    1950,
-                    2022
-                  ]
-                }
-              },
               "y": {
                 "field": "gdp_per_capita",
                 "type": "quantitative",
@@ -296,10 +282,6 @@
               "fontSize": 12
             },
             "encoding": {
-              "x": {
-                "field": "year",
-                "type": "quantitative"
-              },
               "y": {
                 "field": "gdp_per_capita",
                 "type": "quantitative"
@@ -324,7 +306,24 @@
               }
             }
           }
-        ]
+        ],
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d"
+            },
+            "scale": {
+              "domain": [
+                1950,
+                2022
+              ],
+              "nice": false
+            }
+          }
+        }
       }
     },
     {
@@ -354,6 +353,13 @@
             "title": null,
             "axis": {
               "format": "d"
+            },
+            "scale": {
+              "domain": [
+                1820,
+                2022
+              ],
+              "nice": false
             }
           },
           "y": {
